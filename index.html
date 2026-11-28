@@ -368,8 +368,12 @@ li>div:last-child{display:flex;align-items:center;gap:4px;flex-shrink:0;white-sp
         <div class="btns"><button class="btn ghost" id="rAdd">Add ingredient</button><button class="btn ghost sm" id="rIngCancel" hidden>Cancel edit</button></div>
         <div class="preview" style="margin-top:14px"><span>Whole dish</span><b id="rTot">0 kcal</b></div>
         <p class="note" id="rTotN" style="margin:0 0 12px"></p>
-        <div class="row r2"><div><label for="rWeight">Finished weight, whole dish (g)</label><input id="rWeight" type="number" min="0" step="any" inputmode="decimal"></div>
+        <label class="wx" style="margin:0 0 6px;font-size:.95rem"><input id="rCal" type="checkbox"> Calorie-weighted: make 1 gram = 1 calorie</label>
+        <p class="note" id="rCalNote" hidden style="margin:0 0 10px"></p>
+        <div class="row r2"><div><label for="rWeight" id="rWeightL">Finished weight, whole dish (g)</label><input id="rWeight" type="number" min="0" step="any" inputmode="decimal"></div>
         <div><label for="rPlate">Try a plate (g), optional</label><input id="rPlate" type="number" min="0" step="any" inputmode="decimal"></div></div>
+        <div class="row" id="rNowBox" hidden><div><label for="rNow">Weighed the dish? Its weight right now (g)</label><input id="rNow" type="number" min="0" step="any" inputmode="decimal"></div></div>
+        <p class="note" id="rNowMsg" hidden style="margin:0 0 10px"></p>
         <div class="preview"><span>That plate</span><b id="rPlateK">–</b></div>
         <p class="note" id="rPlateN" style="margin:0 0 12px"></p>
         <div class="btns"><button class="btn" id="rSave">Save recipe</button><button class="btn ghost" id="rLog">Save and add plate</button></div>
@@ -694,12 +698,12 @@ function renderIngList(){$('#ingList').innerHTML=Object.keys(S.foods).concat(Obj
 function renderRecipes(){
   const all=Object.keys(S.recipes),q=$('#rFilter').value.trim().toLowerCase(),keys=all.sort().filter(k=>!q||k.includes(q));
   $('#rLibList').innerHTML=keys.length?keys.map(k=>{const r=S.recipes[k],t=recTot(r);
-    return `<li><div>${esc(r.name)}<small>${r0(t.kcal)} kcal in ${r0(r.w)} g \u00b7 ${r0(r.w>0?t.kcal/r.w*100:0)} kcal per 100 g \u00b7 ${(r.ing||[]).length} ingredient${(r.ing||[]).length===1?'':'s'}</small></div><div><button class="btn ghost sm" data-ruse="${esc(k)}">Use</button><button class="del ed" data-redit="${esc(k)}" aria-label="Edit ${esc(r.name)}">Edit</button><button class="del" data-rdelrec="${esc(k)}" aria-label="Delete ${esc(r.name)}">\u00d7</button></div></li>`}).join(''):`<li class="empty" style="border:0;padding-left:0">${all.length?'No recipes match that search.':'No recipes yet. Tap New recipe to build one from your saved foods.'}</li>`;
+    return `<li><div>${esc(r.name)}<small>${r0(t.kcal)} kcal in ${r0(r.w)} g \u00b7 ${r.cal?'1 g = 1 kcal':r0(r.w>0?t.kcal/r.w*100:0)+' kcal per 100 g'} \u00b7 ${(r.ing||[]).length} ingredient${(r.ing||[]).length===1?'':'s'}</small></div><div><button class="btn ghost sm" data-ruse="${esc(k)}">Use</button><button class="del ed" data-redit="${esc(k)}" aria-label="Edit ${esc(r.name)}">Edit</button><button class="del" data-rdelrec="${esc(k)}" aria-label="Delete ${esc(r.name)}">\u00d7</button></div></li>`}).join(''):`<li class="empty" style="border:0;padding-left:0">${all.length?'No recipes match that search.':'No recipes yet. Tap New recipe to build one from your saved foods.'}</li>`;
 }
 $('#rFilter').addEventListener('input',renderRecipes);
 function openUse(key){
   const r=S.recipes[key];if(!r)return;USE=key;
-  $('#uName').textContent=r.name;$('#uPlate').value='';$('#uPrev').textContent='';$('#rUse').hidden=false;$('#uPlate').focus();
+  $('#uName').textContent=r.name+(r.cal?' (1 g = 1 kcal)':'');$('#uPlate').value='';$('#uPrev').textContent='';$('#rUse').hidden=false;$('#uPlate').focus();
 }
 function updUse(){
   const r=S.recipes[USE],P=parseFloat($('#uPlate').value);
@@ -754,18 +758,33 @@ function editIng(i){
   syncIngBtn();$('#rErr').textContent='Change the amount or details, then tap Update ingredient.';$('#rAmt').focus();
 }
 function rCalc(needPlate){
-  const name=$('#rName').value.trim(),W=parseFloat($('#rWeight').value),P=parseFloat($('#rPlate').value),tot=rSum(RCP.ing);
+  const name=$('#rName').value.trim(),P=parseFloat($('#rPlate').value),tot=rSum(RCP.ing),cal=$('#rCal').checked,W=cal?tot.kcal:parseFloat($('#rWeight').value);
   if(!name)return {msg:'Give the recipe a name.'};
   if(!RCP.ing.length)return {msg:'Add at least one ingredient.'};
   if(!(W>0))return {msg:'Enter the finished weight of the whole dish in grams.'};
   if(needPlate&&!(P>0))return {msg:'Enter how many grams are on your plate.'};
   const f=P>0?P/W:0;
-  return {name,W,P,tot,plate:{kcal:tot.kcal*f,n:scaleN(tot.n,f)}};
+  return {name,W,P,tot,cal,plate:{kcal:tot.kcal*f,n:scaleN(tot.n,f)}};
+}
+function calUI(cal,t){
+  $('#rWeight').readOnly=cal;
+  $('#rWeightL').textContent=cal?'Target weight for the finished dish (g)':'Finished weight, whole dish (g)';
+  $('#rCalNote').hidden=!cal;$('#rNowBox').hidden=!cal;$('#rNowMsg').hidden=!cal;
+  if(!cal)return;
+  $('#rCalNote').textContent=t.kcal>0?'Weigh the finished dish and adjust it (add water or broth, or cook it down) until it weighs '+r0(t.kcal)+' g. After that, every gram you serve counts as 1 calorie.':'Add ingredients to see the target weight.';
+  const now=parseFloat($('#rNow').value);
+  if(t.kcal>0&&now>0){
+    const diff=t.kcal-now,tol=Math.max(3,t.kcal*.005);
+    $('#rNowMsg').textContent=Math.abs(diff)<=tol?'On target. Every gram is 1 calorie.':diff>0?'Add about '+r0(diff)+' g of water or broth to reach '+r0(t.kcal)+' g.':'Cook it down by about '+r0(-diff)+' g to reach '+r0(t.kcal)+' g.';
+  }else $('#rNowMsg').textContent='';
 }
 function renderR(){
   $('#rList').innerHTML=RCP.ing.length?RCP.ing.map((x,i)=>`<li><div>${esc(x.name)}<small>${r1(x.amt)} ${SH[x.unit]||''}${macroStr(x.n)}</small></div><div><span class="k">${r0(x.kcal)} kcal</span><button class="del ed" data-iedit="${i}" aria-label="Edit ${esc(x.name)}">Edit</button><button class="del" data-rdel="${i}" aria-label="Remove ${esc(x.name)}">\u00d7</button></div></li>`).join(''):'<li class="empty" style="border:0;padding-left:0">No ingredients yet.</li>';
   $('#rRefresh').hidden=!RCP.ing.length;
-  const t=rSum(RCP.ing),W=parseFloat($('#rWeight').value),P=parseFloat($('#rPlate').value);
+  const t=rSum(RCP.ing),cal=$('#rCal').checked,P=parseFloat($('#rPlate').value);
+  if(cal)$('#rWeight').value=t.kcal>0?Math.round(t.kcal):'';
+  const W=cal?t.kcal:parseFloat($('#rWeight').value);
+  calUI(cal,t);
   $('#rTot').textContent=r0(t.kcal)+' kcal';
   $('#rTotN').textContent=(W>0&&t.kcal>0?r0(t.kcal/W*100)+' kcal per 100 g \u00b7 ':'')+nStr(t.n);
   if(W>0&&P>0&&RCP.ing.length){const f=P/W;$('#rPlateK').textContent=r0(t.kcal*f)+' kcal';$('#rPlateN').textContent=nStr(scaleN(t.n,f))}
@@ -774,7 +793,8 @@ function renderR(){
 function openBuilder(key){
   const r=key?S.recipes[key]:null;
   RCP.ing=r?(r.ing||[]).map(cp):[];RCP.editKey=r?key:null;RCP.editIdx=null;
-  $('#rName').value=r?r.name:'';$('#rWeight').value=r?r.w:'';$('#rPlate').value='';$('#rErr').textContent='';
+  $('#rName').value=r?r.name:'';$('#rWeight').value=r?r.w:'';$('#rPlate').value='';$('#rNow').value='';$('#rErr').textContent='';
+  RCP.realW=(r&&!r.cal)?r.w:null;$('#rCal').checked=!!(r&&r.cal);
   $('#rTitle').textContent=r?'Edit recipe':'New recipe';
   $('#rLib').hidden=true;$('#rBuild').hidden=false;$('#rUse').hidden=true;USE=null;
   resetIngFields();renderR();
@@ -784,7 +804,7 @@ function saveRecipe(c){
   const key=c.name.toLowerCase();
   if(S.recipes[key]&&key!==RCP.editKey)return 'You already have a recipe called \u201c'+c.name+'\u201d. Pick a different name.';
   if(RCP.editKey&&RCP.editKey!==key)delete S.recipes[RCP.editKey];
-  S.recipes[key]={name:c.name,w:c.W,ing:RCP.ing.map(cp)};
+  S.recipes[key]={name:c.name,w:c.W,ing:RCP.ing.map(cp)};if(c.cal)S.recipes[key].cal=1;
   RCP.editKey=key;return '';
 }
 $('#rNew').onclick=()=>openBuilder(null);
@@ -804,7 +824,12 @@ $('#rRefresh').onclick=()=>{
     return {...x,name:f.name||x.name,kcal:f.kcal*fac,n:scaleN(f.n||{},fac)}});
   renderR();$('#rErr').textContent=c?'Refreshed '+c+' ingredient'+(c===1?'':'s')+' from your saved foods.':'None of the ingredients matched your saved foods.';
 };
-['rWeight','rPlate'].forEach(id=>$(id.replace(/^/,'#')).addEventListener('input',renderR));
+['rWeight','rPlate','rNow'].forEach(id=>$('#'+id).addEventListener('input',renderR));
+$('#rCal').addEventListener('change',()=>{
+  if($('#rCal').checked){const v=parseFloat($('#rWeight').value);if(v>0)RCP.realW=v}
+  else $('#rWeight').value=RCP.realW||'';
+  renderR();
+});
 $('#rSave').onclick=()=>{
   const c=rCalc(false);if(c.msg){$('#rErr').textContent=c.msg;return}
   const e=saveRecipe(c);if(e){$('#rErr').textContent=e;return}
