@@ -161,6 +161,9 @@ li>div:last-child{display:flex;align-items:center;gap:4px;flex-shrink:0;white-sp
 #rList{margin-top:4px}
 #rList li{padding:8px 0}
 .tabs button{font-size:.88rem;padding:8px 2px}
+.uuse{background:var(--bg);border-radius:12px;padding:12px;margin-top:12px}
+#rLibList{margin-top:10px}
+#rLibList li{padding:9px 0}
 @media (prefers-reduced-motion:reduce){.fill,.pin,.side{transition:none}}
 </style>
 </head>
@@ -334,26 +337,44 @@ li>div:last-child{display:flex;align-items:center;gap:4px;flex-shrink:0;white-sp
     </div>
 
     <div data-pane="recipe" hidden>
-      <div class="row"><div><label for="rName">Recipe name</label><input id="rName" placeholder="Mashed potatoes" autocomplete="off"></div></div>
-      <h3 class="sub">Ingredients</h3>
-      <ul id="rList"></ul>
-      <div class="row" style="margin-top:12px"><div><label for="rIng">Add an ingredient</label><input id="rIng" list="foodList" placeholder="Search your saved foods" autocomplete="off"></div></div>
-      <div class="row r2"><div><label for="rAmt">Amount used</label><input id="rAmt" type="number" min="0" step="any" inputmode="decimal"></div><div><label for="rUnit">Unit</label><select id="rUnit"></select></div></div>
-      <details class="more"><summary>Not in your saved foods? Enter its calories</summary>
-        <div class="ng"><div><label for="rK">Calories (this amount)</label><input id="rK" type="number" min="0" step="any" inputmode="decimal"></div>
-        <div><label for="rP">Protein (g)</label><input id="rP" type="number" min="0" step="any" inputmode="decimal"></div>
-        <div><label for="rC">Carbs (g)</label><input id="rC" type="number" min="0" step="any" inputmode="decimal"></div>
-        <div><label for="rF">Fat (g)</label><input id="rF" type="number" min="0" step="any" inputmode="decimal"></div></div>
-      </details>
-      <button class="btn ghost" id="rAdd">Add ingredient</button>
-      <div class="preview" style="margin-top:14px"><span>Whole dish</span><b id="rTot">0 kcal</b></div>
-      <p class="note" id="rTotN" style="margin:0 0 12px"></p>
-      <div class="row r2"><div><label for="rWeight">Finished weight, whole dish (g)</label><input id="rWeight" type="number" min="0" step="any" inputmode="decimal"></div>
-      <div><label for="rPlate">What’s on my plate (g)</label><input id="rPlate" type="number" min="0" step="any" inputmode="decimal"></div></div>
-      <div class="preview"><span>My plate</span><b id="rPlateK">–</b></div>
-      <p class="note" id="rPlateN" style="margin:0 0 12px"></p>
-      <div class="btns"><button class="btn" id="rLog">Add plate to today</button><button class="btn ghost" id="rSave">Save recipe</button><button class="btn ghost sm" id="rClear">Clear</button></div>
-      <p class="note" id="rErr" role="alert"></p>
+      <div id="rLib">
+        <div class="row" style="grid-template-columns:minmax(0,1fr) auto;align-items:end">
+          <div><label for="rFilter">Search your recipes</label><input id="rFilter" type="search" placeholder="Start typing..." autocomplete="off"></div>
+          <button class="btn" id="rNew">New recipe</button>
+        </div>
+        <div class="uuse" id="rUse" hidden>
+          <label for="uPlate" style="color:var(--ink);font-size:.95rem">Plate of <b id="uName"></b> (g)</label>
+          <div class="row" style="grid-template-columns:minmax(0,1fr) auto;margin:6px 0 0"><input id="uPlate" type="number" min="0" step="any" inputmode="decimal" placeholder="250"><button class="btn" id="uAdd">Add to today</button></div>
+          <p class="note" id="uPrev" style="margin:8px 0 0"></p>
+          <button class="btn ghost sm" id="uCancel" style="margin-top:8px">Cancel</button>
+        </div>
+        <ul id="rLibList"></ul>
+      </div>
+
+      <div id="rBuild" hidden>
+        <div class="sh"><h3 class="sub" id="rTitle" style="margin:0">New recipe</h3><button class="btn ghost sm" id="rCancel">Cancel</button></div>
+        <div class="row" style="margin-top:12px"><div><label for="rName">Recipe name</label><input id="rName" placeholder="Mashed potatoes" autocomplete="off"></div></div>
+        <h3 class="sub">Ingredients</h3>
+        <ul id="rList"></ul>
+        <button class="btn ghost sm" id="rRefresh" style="margin-top:8px" hidden>Refresh from saved foods</button>
+        <div class="row" style="margin-top:12px"><div><label for="rIng">Add an ingredient</label><input id="rIng" list="ingList" placeholder="Search your saved foods" autocomplete="off"><datalist id="ingList"></datalist></div></div>
+        <div class="row r2"><div><label for="rAmt">Amount used</label><input id="rAmt" type="number" min="0" step="any" inputmode="decimal"></div><div><label for="rUnit">Unit</label><select id="rUnit"></select></div></div>
+        <details class="more" id="rManual"><summary>Not in your saved foods? Enter its calories</summary>
+          <div class="ng"><div><label for="rK">Calories (this amount)</label><input id="rK" type="number" min="0" step="any" inputmode="decimal"></div>
+          <div><label for="rP">Protein (g)</label><input id="rP" type="number" min="0" step="any" inputmode="decimal"></div>
+          <div><label for="rC">Carbs (g)</label><input id="rC" type="number" min="0" step="any" inputmode="decimal"></div>
+          <div><label for="rF">Fat (g)</label><input id="rF" type="number" min="0" step="any" inputmode="decimal"></div></div>
+        </details>
+        <div class="btns"><button class="btn ghost" id="rAdd">Add ingredient</button><button class="btn ghost sm" id="rIngCancel" hidden>Cancel edit</button></div>
+        <div class="preview" style="margin-top:14px"><span>Whole dish</span><b id="rTot">0 kcal</b></div>
+        <p class="note" id="rTotN" style="margin:0 0 12px"></p>
+        <div class="row r2"><div><label for="rWeight">Finished weight, whole dish (g)</label><input id="rWeight" type="number" min="0" step="any" inputmode="decimal"></div>
+        <div><label for="rPlate">Try a plate (g), optional</label><input id="rPlate" type="number" min="0" step="any" inputmode="decimal"></div></div>
+        <div class="preview"><span>That plate</span><b id="rPlateK">–</b></div>
+        <p class="note" id="rPlateN" style="margin:0 0 12px"></p>
+        <div class="btns"><button class="btn" id="rSave">Save recipe</button><button class="btn ghost" id="rLog">Save and add plate</button></div>
+        <p class="note" id="rErr" role="alert"></p>
+      </div>
     </div>
 
     <div data-pane="ex" hidden>
@@ -387,7 +408,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const r0=n=>Math.round(n).toLocaleString();
 const r1=n=>(Math.round(n*10)/10).toLocaleString();
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-const norm=o=>{const x={goals:Object.assign({lose:2000,maint:2500,cred:100,water:100,steps:8000,sleep:7.5},(o&&o.goals)||{}),foods:(o&&o.foods)||{},days:(o&&o.days)||{}};x.goals.t=Object.assign({},x.goals.t);x.updated=(o&&o.updated)||0;return x};
+const norm=o=>{const x={goals:Object.assign({lose:2000,maint:2500,cred:100,water:100,steps:8000,sleep:7.5},(o&&o.goals)||{}),foods:(o&&o.foods)||{},days:(o&&o.days)||{},recipes:(o&&o.recipes)||{}};Object.keys(x.foods).forEach(k=>{const f=x.foods[k];if(f&&f.r){x.recipes[k]={name:f.name||k,w:f.r.w||0,ing:f.r.ing||[]};delete x.foods[k]}});x.goals.t=Object.assign({},x.goals.t);x.updated=(o&&o.updated)||0;return x};
 function load(){try{const r=localStorage.getItem(KEY);if(r)return norm(JSON.parse(r))}catch(e){}return norm({})}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function save(){S.updated=Date.now();persist();const sy=document.querySelector('#sync');
@@ -432,7 +453,8 @@ function renderLib(){
   const q=$('#sFilter').value.trim().toLowerCase();
   const shown=keys.filter(k=>!q||k.includes(q));
   $('#savedList').innerHTML=shown.length?shown.map(k=>{const f=S.foods[k];
-    return `<li><div>${esc(f.name||k)}<small>${r0(f.kcal)} kcal per ${+f.size} ${SH[f.unit]||''}${macroStr(f.n)}${f.r?' · recipe':''}</small></div><div><button class="btn ghost sm" data-use="${esc(k)}">Use</button><button class="del ed" data-sedit="${esc(k)}" aria-label="Edit ${esc(f.name||k)}">Edit</button><button class="del" data-forget="${esc(k)}" aria-label="Remove ${esc(f.name||k)} from saved foods">×</button></div></li>`}).join(''):`<li class="empty" style="border:0;padding-left:0">${keys.length?'No saved foods match that search.':'Foods you add will be saved here so you only enter them once.'}</li>`;
+    return `<li><div>${esc(f.name||k)}<small>${r0(f.kcal)} kcal per ${+f.size} ${SH[f.unit]||''}${macroStr(f.n)}</small></div><div><button class="btn ghost sm" data-use="${esc(k)}">Use</button><button class="del ed" data-sedit="${esc(k)}" aria-label="Edit ${esc(f.name||k)}">Edit</button><button class="del" data-forget="${esc(k)}" aria-label="Remove ${esc(f.name||k)} from saved foods">×</button></div></li>`}).join(''):`<li class="empty" style="border:0;padding-left:0">${keys.length?'No saved foods match that search.':'Foods you add will be saved here so you only enter them once.'}</li>`;
+  renderIngList();renderRecipes();
 }
 
 $('#fName').addEventListener('input',()=>{
@@ -608,7 +630,7 @@ $('#dNut').innerHTML=N.map(d=>`<div><label for="d_${d.k}">${d.l} (${d.u})</label
 function openEdit(mode,ref){
   let name,qty,unit,kcal,n;
   if(mode==='entry'){const x=dd().food.find(f=>f.id===ref);if(!x)return;name=x.name;qty=x.amt;unit=x.unit;kcal=x.kcal;n=x.n||{}}
-  else{const f=S.foods[ref];if(!f)return;if(f.r){editRecipe(ref);return}name=f.name||ref;qty=f.size;unit=f.unit;kcal=f.kcal;n=f.n||{}}
+  else{const f=S.foods[ref];if(!f)return;name=f.name||ref;qty=f.size;unit=f.unit;kcal=f.kcal;n=f.n||{}}
   EDIT={mode,ref};
   const e=mode==='entry';
   $('#dTitle').textContent=e?'Edit logged food':'Edit saved food';
@@ -651,12 +673,55 @@ $('#dSave').onclick=()=>{
   save();renderLib();render();dlg.close();
 };
 // ---------- recipes ----------
-const RCP={ing:[],editKey:null};
+const RCP={ing:[],editKey:null,editIdx:null};
 const FAM={w:'weight',v:'volume',c:'piece'};
-let rLast='';
+let rLast='',USE=null;
 $('#rUnit').innerHTML=allOpts;
+const cp=x=>({...x,n:{...(x.n||{})}});
+function rSum(list){const t={kcal:0,n:{}};list.forEach(x=>{t.kcal+=x.kcal;for(const k in (x.n||{}))t.n[k]=(t.n[k]||0)+x.n[k]});return t}
+const recTot=r=>rSum(r.ing||[]);
+const nStr=n=>N.filter(d=>n[d.k]!=null).map(d=>d.l+' '+r1(n[d.k])+' '+d.u).join(' \u00b7 ');
+function ingSrc(name){
+  const k=String(name).trim().toLowerCase();if(!k)return null;
+  if(S.foods[k])return S.foods[k];
+  const r=S.recipes[k];
+  if(r&&k!==RCP.editKey&&r.w>0){const t=recTot(r),sc=100/r.w;return {name:r.name,size:100,unit:'g',kcal:t.kcal*sc,n:scaleN(t.n,sc)}}
+  return null;
+}
+function renderIngList(){$('#ingList').innerHTML=Object.keys(S.foods).concat(Object.keys(S.recipes)).sort().map(k=>`<option value="${esc((S.foods[k]||S.recipes[k]).name||k)}">`).join('')}
+
+// saved recipes list
+function renderRecipes(){
+  const all=Object.keys(S.recipes),q=$('#rFilter').value.trim().toLowerCase(),keys=all.sort().filter(k=>!q||k.includes(q));
+  $('#rLibList').innerHTML=keys.length?keys.map(k=>{const r=S.recipes[k],t=recTot(r);
+    return `<li><div>${esc(r.name)}<small>${r0(t.kcal)} kcal in ${r0(r.w)} g \u00b7 ${r0(r.w>0?t.kcal/r.w*100:0)} kcal per 100 g \u00b7 ${(r.ing||[]).length} ingredient${(r.ing||[]).length===1?'':'s'}</small></div><div><button class="btn ghost sm" data-ruse="${esc(k)}">Use</button><button class="del ed" data-redit="${esc(k)}" aria-label="Edit ${esc(r.name)}">Edit</button><button class="del" data-rdelrec="${esc(k)}" aria-label="Delete ${esc(r.name)}">\u00d7</button></div></li>`}).join(''):`<li class="empty" style="border:0;padding-left:0">${all.length?'No recipes match that search.':'No recipes yet. Tap New recipe to build one from your saved foods.'}</li>`;
+}
+$('#rFilter').addEventListener('input',renderRecipes);
+function openUse(key){
+  const r=S.recipes[key];if(!r)return;USE=key;
+  $('#uName').textContent=r.name;$('#uPlate').value='';$('#uPrev').textContent='';$('#rUse').hidden=false;$('#uPlate').focus();
+}
+function updUse(){
+  const r=S.recipes[USE],P=parseFloat($('#uPlate').value);
+  if(!r||!(P>0)||!(r.w>0)){$('#uPrev').textContent='';return}
+  const t=recTot(r),f=P/r.w,ns=nStr(scaleN(t.n,f));
+  $('#uPrev').textContent=r0(t.kcal*f)+' kcal'+(ns?' \u00b7 '+ns:'');
+}
+$('#uPlate').addEventListener('input',updUse);
+$('#uCancel').onclick=()=>{$('#rUse').hidden=true;USE=null};
+$('#uAdd').onclick=()=>{
+  const r=S.recipes[USE],P=parseFloat($('#uPlate').value);
+  if(!r||!(P>0)||!(r.w>0))return;
+  const t=recTot(r),f=P/r.w;
+  dd().food.push({id:uid(),name:r.name,amt:P,unit:'g',kcal:t.kcal*f,n:scaleN(t.n,f),recipe:1});
+  save();render();$('#rUse').hidden=true;USE=null;afterAdd('rFilter');
+};
+
+// builder
+function resetIngFields(){['rIng','rAmt','rK','rP','rC','rF'].forEach(id=>{$('#'+id).value=''});$('#rManual').open=false;RCP.editIdx=null;rLast='';rUnits();syncIngBtn()}
+function syncIngBtn(){$('#rAdd').textContent=RCP.editIdx!=null?'Update ingredient':'Add ingredient';$('#rIngCancel').hidden=RCP.editIdx==null}
 function rUnits(){
-  const key=$('#rIng').value.trim().toLowerCase(),f=S.foods[key],cur=$('#rUnit').value;
+  const key=$('#rIng').value.trim().toLowerCase(),f=ingSrc(key),cur=$('#rUnit').value;
   const keys=f?Object.keys(U).filter(k=>U[k].f===U[f.unit].f):Object.keys(U);
   $('#rUnit').innerHTML=keys.map(k=>`<option value="${k}">${U[k].l}</option>`).join('');
   $('#rUnit').value=(f&&key!==rLast)?f.unit:(keys.includes(cur)?cur:(f?f.unit:'g'));
@@ -666,21 +731,30 @@ $('#rIng').addEventListener('input',rUnits);
 function ingFromInputs(){
   const name=$('#rIng').value.trim(),amt=parseFloat($('#rAmt').value),u=$('#rUnit').value;
   if(!name||!(amt>0))return {err:'Enter an ingredient and the amount you used.'};
-  const f=S.foods[name.toLowerCase()];
+  const f=ingSrc(name);
   if(f){
     if(U[u].f!==U[f.unit].f)return {err:'Use a '+FAM[U[f.unit].f]+' unit for '+(f.name||name)+', since that is how it is saved.'};
     const fac=amt*U[u].k/(f.size*U[f.unit].k);
     return {item:{name:f.name||name,amt,unit:u,kcal:f.kcal*fac,n:scaleN(f.n||{},fac)}};
   }
   const k=parseFloat($('#rK').value);
-  if(isNaN(k)||k<0)return {err:'“'+name+'” isn’t in your saved foods. Enter its calories in the box below, or save it first under New food.'};
+  if(isNaN(k)||k<0)return {err:'\u201c'+name+'\u201d isn\u2019t in your saved foods. Enter its calories in the box below, or save it first under New food.'};
   const n={};[['p','rP'],['c','rC'],['f','rF']].forEach(([key,id])=>{const v=parseFloat($('#'+id).value);if(!isNaN(v)&&v>=0)n[key]=v});
   return {item:{name,amt,unit:u,kcal:k,n}};
 }
-function rSum(){const t={kcal:0,n:{}};RCP.ing.forEach(x=>{t.kcal+=x.kcal;for(const k in x.n)t.n[k]=(t.n[k]||0)+x.n[k]});return t}
-const nStr=n=>N.filter(d=>n[d.k]!=null).map(d=>d.l+' '+r1(n[d.k])+' '+d.u).join(' · ');
+function editIng(i){
+  const x=RCP.ing[i];if(!x)return;
+  RCP.editIdx=i;$('#rIng').value=x.name;rLast='';rUnits();
+  $('#rAmt').value=+(+x.amt).toFixed(3);
+  if([...$('#rUnit').options].some(o=>o.value===x.unit))$('#rUnit').value=x.unit;
+  const manual=!ingSrc(x.name);
+  $('#rManual').open=manual;
+  ['rK','rP','rC','rF'].forEach(id=>{$('#'+id).value=''});
+  if(manual){$('#rK').value=+(+x.kcal).toFixed(1);[['p','rP'],['c','rC'],['f','rF']].forEach(([k,id])=>{if(x.n&&x.n[k]!=null)$('#'+id).value=+(+x.n[k]).toFixed(2)})}
+  syncIngBtn();$('#rErr').textContent='Change the amount or details, then tap Update ingredient.';$('#rAmt').focus();
+}
 function rCalc(needPlate){
-  const name=$('#rName').value.trim(),W=parseFloat($('#rWeight').value),P=parseFloat($('#rPlate').value),tot=rSum();
+  const name=$('#rName').value.trim(),W=parseFloat($('#rWeight').value),P=parseFloat($('#rPlate').value),tot=rSum(RCP.ing);
   if(!name)return {msg:'Give the recipe a name.'};
   if(!RCP.ing.length)return {msg:'Add at least one ingredient.'};
   if(!(W>0))return {msg:'Enter the finished weight of the whole dish in grams.'};
@@ -689,51 +763,71 @@ function rCalc(needPlate){
   return {name,W,P,tot,plate:{kcal:tot.kcal*f,n:scaleN(tot.n,f)}};
 }
 function renderR(){
-  $('#rList').innerHTML=RCP.ing.length?RCP.ing.map((x,i)=>`<li><div>${esc(x.name)}<small>${r1(x.amt)} ${SH[x.unit]||''}${macroStr(x.n)}</small></div><div><span class="k">${r0(x.kcal)} kcal</span><button class="del" data-rdel="${i}" aria-label="Remove ${esc(x.name)}">×</button></div></li>`).join(''):'<li class="empty" style="border:0;padding-left:0">No ingredients yet.</li>';
-  const t=rSum(),W=parseFloat($('#rWeight').value),P=parseFloat($('#rPlate').value);
+  $('#rList').innerHTML=RCP.ing.length?RCP.ing.map((x,i)=>`<li><div>${esc(x.name)}<small>${r1(x.amt)} ${SH[x.unit]||''}${macroStr(x.n)}</small></div><div><span class="k">${r0(x.kcal)} kcal</span><button class="del ed" data-iedit="${i}" aria-label="Edit ${esc(x.name)}">Edit</button><button class="del" data-rdel="${i}" aria-label="Remove ${esc(x.name)}">\u00d7</button></div></li>`).join(''):'<li class="empty" style="border:0;padding-left:0">No ingredients yet.</li>';
+  $('#rRefresh').hidden=!RCP.ing.length;
+  const t=rSum(RCP.ing),W=parseFloat($('#rWeight').value),P=parseFloat($('#rPlate').value);
   $('#rTot').textContent=r0(t.kcal)+' kcal';
-  $('#rTotN').textContent=(W>0&&t.kcal>0?r0(t.kcal/W*100)+' kcal per 100 g · ':'')+nStr(t.n);
+  $('#rTotN').textContent=(W>0&&t.kcal>0?r0(t.kcal/W*100)+' kcal per 100 g \u00b7 ':'')+nStr(t.n);
   if(W>0&&P>0&&RCP.ing.length){const f=P/W;$('#rPlateK').textContent=r0(t.kcal*f)+' kcal';$('#rPlateN').textContent=nStr(scaleN(t.n,f))}
-  else{$('#rPlateK').textContent='–';$('#rPlateN').textContent=RCP.ing.length&&!(W>0)?'Weigh the finished dish, then subtract the empty pot, and enter it above.':''}
+  else{$('#rPlateK').textContent='\u2013';$('#rPlateN').textContent=RCP.ing.length&&!(W>0)?'Weigh the finished dish, then subtract the empty pot, and enter it above.':''}
 }
+function openBuilder(key){
+  const r=key?S.recipes[key]:null;
+  RCP.ing=r?(r.ing||[]).map(cp):[];RCP.editKey=r?key:null;RCP.editIdx=null;
+  $('#rName').value=r?r.name:'';$('#rWeight').value=r?r.w:'';$('#rPlate').value='';$('#rErr').textContent='';
+  $('#rTitle').textContent=r?'Edit recipe':'New recipe';
+  $('#rLib').hidden=true;$('#rBuild').hidden=false;$('#rUse').hidden=true;USE=null;
+  resetIngFields();renderR();
+}
+function closeBuilder(){RCP.ing=[];RCP.editKey=null;RCP.editIdx=null;$('#rBuild').hidden=true;$('#rLib').hidden=false;renderRecipes()}
 function saveRecipe(c){
-  const key=c.name.toLowerCase(),ex=S.foods[key];
-  if(ex&&!ex.r&&key!==RCP.editKey)return 'A saved food named “'+c.name+'” already exists. Pick a different recipe name.';
-  const k=100/c.W;
-  if(RCP.editKey&&RCP.editKey!==key)delete S.foods[RCP.editKey];
-  S.foods[key]={name:c.name,size:100,unit:'g',kcal:c.tot.kcal*k,n:scaleN(c.tot.n,k),r:{ing:RCP.ing.map(x=>Object.assign({},x)),w:c.W}};
+  const key=c.name.toLowerCase();
+  if(S.recipes[key]&&key!==RCP.editKey)return 'You already have a recipe called \u201c'+c.name+'\u201d. Pick a different name.';
+  if(RCP.editKey&&RCP.editKey!==key)delete S.recipes[RCP.editKey];
+  S.recipes[key]={name:c.name,w:c.W,ing:RCP.ing.map(cp)};
   RCP.editKey=key;return '';
 }
-function editRecipe(key){
-  const f=S.foods[key];if(!f||!f.r)return;
-  RCP.ing=f.r.ing.map(x=>Object.assign({},x));RCP.editKey=key;
-  $('#rName').value=f.name||key;$('#rWeight').value=f.r.w;$('#rPlate').value='';$('#rErr').textContent='';
-  tab('recipe');renderR();
-}
+$('#rNew').onclick=()=>openBuilder(null);
+$('#rCancel').onclick=closeBuilder;
 $('#rAdd').onclick=()=>{
   const r=ingFromInputs();
   if(r.err){$('#rErr').textContent=r.err;return}
-  $('#rErr').textContent='';RCP.ing.push(r.item);
-  ['rIng','rAmt','rK','rP','rC','rF'].forEach(id=>{$('#'+id).value=''});rLast='';rUnits();renderR();$('#rIng').focus();
+  $('#rErr').textContent='';
+  if(RCP.editIdx!=null)RCP.ing[RCP.editIdx]=r.item;else RCP.ing.push(r.item);
+  resetIngFields();renderR();$('#rIng').focus();
 };
-document.addEventListener('click',e=>{const b=e.target.closest('[data-rdel]');if(b){RCP.ing.splice(+b.dataset.rdel,1);renderR()}});
-['rWeight','rPlate'].forEach(id=>$('#'+id).addEventListener('input',renderR));
+$('#rIngCancel').onclick=()=>{$('#rErr').textContent='';resetIngFields()};
+$('#rRefresh').onclick=()=>{
+  let c=0;
+  RCP.ing=RCP.ing.map(x=>{const f=ingSrc(x.name);if(!f||U[x.unit].f!==U[f.unit].f)return x;
+    const fac=x.amt*U[x.unit].k/(f.size*U[f.unit].k);c++;
+    return {...x,name:f.name||x.name,kcal:f.kcal*fac,n:scaleN(f.n||{},fac)}});
+  renderR();$('#rErr').textContent=c?'Refreshed '+c+' ingredient'+(c===1?'':'s')+' from your saved foods.':'None of the ingredients matched your saved foods.';
+};
+['rWeight','rPlate'].forEach(id=>$(id.replace(/^/,'#')).addEventListener('input',renderR));
 $('#rSave').onclick=()=>{
   const c=rCalc(false);if(c.msg){$('#rErr').textContent=c.msg;return}
   const e=saveRecipe(c);if(e){$('#rErr').textContent=e;return}
-  save();renderLib();$('#rErr').textContent='Recipe saved to your foods.';
+  save();renderLib();closeBuilder();
 };
 $('#rLog').onclick=()=>{
   const c=rCalc(true);if(c.msg){$('#rErr').textContent=c.msg;return}
   const e=saveRecipe(c);if(e){$('#rErr').textContent=e;return}
   dd().food.push({id:uid(),name:c.name,amt:c.P,unit:'g',kcal:c.plate.kcal,n:c.plate.n,recipe:1});
-  $('#rErr').textContent='';save();renderLib();render();$('#rPlate').value='';renderR();afterAdd('rPlate');
+  save();renderLib();render();closeBuilder();afterAdd('rFilter');
 };
-$('#rClear').onclick=()=>{
-  RCP.ing=[];RCP.editKey=null;['rName','rWeight','rPlate','rIng','rAmt','rK','rP','rC','rF'].forEach(id=>{$('#'+id).value=''});
-  rLast='';rUnits();$('#rErr').textContent='';renderR();
-};
-rUnits();renderR();
+document.addEventListener('click',e=>{
+  let b;
+  if(b=e.target.closest('[data-ruse]'))openUse(b.dataset.ruse);
+  else if(b=e.target.closest('[data-redit]'))openBuilder(b.dataset.redit);
+  else if(b=e.target.closest('[data-rdelrec]')){
+    const r=S.recipes[b.dataset.rdelrec];
+    if(r&&confirm('Delete the recipe \u201c'+r.name+'\u201d? Foods you already logged from it stay in your logs.')){delete S.recipes[b.dataset.rdelrec];save();renderLib()}
+  }
+  else if(b=e.target.closest('[data-iedit]'))editIng(+b.dataset.iedit);
+  else if(b=e.target.closest('[data-rdel]')){RCP.ing.splice(+b.dataset.rdel,1);resetIngFields();renderR()}
+});
+rUnits();renderR();renderRecipes();
 
 // ---------- habits ----------
 function setG2(){$('#gWater').value=S.goals.water||'';$('#gSteps').value=S.goals.steps||'';$('#gSleep').value=S.goals.sleep||''}
