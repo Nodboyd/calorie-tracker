@@ -1010,11 +1010,21 @@
       "wt": 294.6
     },
     "2026-11-29": {
-      "food": [],
+      "food": [
+        {
+          "id": "mx2bxxl4wdo0",
+          "name": "Lunch",
+          "amt": 1,
+          "unit": "each",
+          "kcal": 920,
+          "n": {},
+          "quick": 1
+        }
+      ],
       "ex": [],
       "wt": 295.8
     }
   },
   "recipes": {},
-  "updated": 1795963669492
+  "updated": 1795986418504
 }
