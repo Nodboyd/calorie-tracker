@@ -346,6 +346,15 @@
       "unit": "g",
       "kcal": 370,
       "n": {}
+    },
+    "hot pocket chicken bacon ranch": {
+      "name": "Hot Pocket chicken bacon ranch",
+      "size": 1,
+      "unit": "each",
+      "kcal": 460,
+      "n": {
+        "p": 22
+      }
     }
   },
   "days": {
@@ -1055,6 +1064,17 @@
             "su": 19.662790697674417,
             "na": 1.8779069767441858
           }
+        },
+        {
+          "id": "mx3lrvwcfyqy",
+          "name": "Hot Pocket chicken bacon ranch",
+          "amt": 1,
+          "unit": "each",
+          "kcal": 460,
+          "n": {
+            "p": 22
+          },
+          "quick": 1
         }
       ],
       "ex": [],
@@ -1062,5 +1082,5 @@
     }
   },
   "recipes": {},
-  "updated": 1796060703539
+  "updated": 1796063398716
 }
