@@ -355,6 +355,13 @@
       "n": {
         "p": 22
       }
+    },
+    "lucerne chocolate milk": {
+      "name": "Lucerne Chocolate Milk",
+      "size": 240,
+      "unit": "ml",
+      "kcal": 220,
+      "n": {}
     }
   },
   "days": {
@@ -1043,6 +1050,14 @@
             "su": 6.25,
             "na": 104.16666666666667
           }
+        },
+        {
+          "id": "mx3n4mx5s9o0",
+          "name": "Lucerne Chocolate Milk",
+          "amt": 244,
+          "unit": "ml",
+          "kcal": 223.66666666666666,
+          "n": {}
         }
       ],
       "ex": [],
@@ -1075,6 +1090,14 @@
             "p": 22
           },
           "quick": 1
+        },
+        {
+          "id": "mx3n563e711i",
+          "name": "Lucerne Chocolate Milk",
+          "amt": 244,
+          "unit": "ml",
+          "kcal": 223.66666666666666,
+          "n": {}
         }
       ],
       "ex": [],
@@ -1082,5 +1105,5 @@
     }
   },
   "recipes": {},
-  "updated": 1796063398716
+  "updated": 1796065698074
 }
