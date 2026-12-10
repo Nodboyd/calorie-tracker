@@ -1111,8 +1111,22 @@
       ],
       "ex": [],
       "wt": 294
+    },
+    "2026-12-10": {
+      "food": [
+        {
+          "id": "mxi0xbfzgdq2",
+          "name": "Sams Club Chicken and Rice Bowl",
+          "amt": 1,
+          "unit": "each",
+          "kcal": 600,
+          "n": {},
+          "quick": 1
+        }
+      ],
+      "ex": []
     }
   },
   "recipes": {},
-  "updated": 1796076752648
+  "updated": 1796935372847
 }
