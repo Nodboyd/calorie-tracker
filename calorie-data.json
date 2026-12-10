@@ -1122,6 +1122,15 @@
           "kcal": 600,
           "n": {},
           "quick": 1
+        },
+        {
+          "id": "mxi3knhfs7hp",
+          "name": "Fruit bar",
+          "amt": 1,
+          "unit": "each",
+          "kcal": 60,
+          "n": {},
+          "quick": 1
         }
       ],
       "ex": [],
@@ -1130,5 +1139,5 @@
     }
   },
   "recipes": {},
-  "updated": 1796935600251
+  "updated": 1796939820771
 }
