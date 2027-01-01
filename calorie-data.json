@@ -1253,11 +1253,16 @@
           "id": "mydhzo3td7bn",
           "name": "ebike active calories",
           "kcal": 557
+        },
+        {
+          "id": "mydi0kwkshsd",
+          "name": "Morning walk active calories",
+          "kcal": 135
         }
       ],
       "water": 8
     }
   },
   "recipes": {},
-  "updated": 1798838516404
+  "updated": 1798838530004
 }
