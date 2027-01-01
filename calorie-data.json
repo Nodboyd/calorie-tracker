@@ -1255,6 +1255,15 @@
           "kcal": 26,
           "n": {},
           "quick": 1
+        },
+        {
+          "id": "mydjngqsk9tm",
+          "name": "Reeses",
+          "amt": 1,
+          "unit": "each",
+          "kcal": 175,
+          "n": {},
+          "quick": 1
         }
       ],
       "ex": [
@@ -1275,5 +1284,5 @@
     }
   },
   "recipes": {},
-  "updated": 1798841169813
+  "updated": 1798841277316
 }
