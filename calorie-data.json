@@ -376,6 +376,20 @@
         "su": 7,
         "na": 100
       }
+    },
+    "teriyaki chicken bowl": {
+      "name": "Teriyaki Chicken Bowl",
+      "size": 1,
+      "unit": "each",
+      "kcal": 600,
+      "n": {
+        "p": 46,
+        "c": 68,
+        "f": 16,
+        "fi": 5,
+        "su": 23,
+        "na": 1670
+      }
     }
   },
   "days": {
@@ -1217,6 +1231,21 @@
             "su": 7,
             "na": 100
           }
+        },
+        {
+          "id": "mydbfia6uowr",
+          "name": "Teriyaki Chicken Bowl",
+          "amt": 1,
+          "unit": "each",
+          "kcal": 600,
+          "n": {
+            "p": 46,
+            "c": 68,
+            "f": 16,
+            "fi": 5,
+            "su": 23,
+            "na": 1670
+          }
         }
       ],
       "ex": [
@@ -1229,5 +1258,5 @@
     }
   },
   "recipes": {},
-  "updated": 1798820022982
+  "updated": 1798827469134
 }
