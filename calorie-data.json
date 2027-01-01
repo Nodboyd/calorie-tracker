@@ -1219,9 +1219,15 @@
           }
         }
       ],
-      "ex": []
+      "ex": [
+        {
+          "id": "myd6zwsmvq55",
+          "name": "morning walk",
+          "kcal": 179
+        }
+      ]
     }
   },
   "recipes": {},
-  "updated": 1798816263339
+  "updated": 1798820022982
 }
