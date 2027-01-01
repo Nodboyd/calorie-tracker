@@ -1246,6 +1246,15 @@
             "su": 23,
             "na": 1670
           }
+        },
+        {
+          "id": "mydjjopb20cj",
+          "name": "olives",
+          "amt": 1,
+          "unit": "each",
+          "kcal": 100,
+          "n": {},
+          "quick": 1
         }
       ],
       "ex": [
@@ -1266,5 +1275,5 @@
     }
   },
   "recipes": {},
-  "updated": 1798838795435
+  "updated": 1798841101007
 }
