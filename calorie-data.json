@@ -1250,11 +1250,6 @@
       ],
       "ex": [
         {
-          "id": "myd6zwsmvq55",
-          "name": "morning walk",
-          "kcal": 179
-        },
-        {
           "id": "mydhzo3td7bn",
           "name": "ebike active calories",
           "kcal": 557
@@ -1264,5 +1259,5 @@
     }
   },
   "recipes": {},
-  "updated": 1798838487497
+  "updated": 1798838516404
 }
