@@ -1252,7 +1252,7 @@
           "name": "olives",
           "amt": 1,
           "unit": "each",
-          "kcal": 100,
+          "kcal": 26,
           "n": {},
           "quick": 1
         }
@@ -1275,5 +1275,5 @@
     }
   },
   "recipes": {},
-  "updated": 1798841101007
+  "updated": 1798841169813
 }
