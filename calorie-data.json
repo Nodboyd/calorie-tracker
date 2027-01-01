@@ -362,6 +362,13 @@
       "unit": "ml",
       "kcal": 220,
       "n": {}
+    },
+    "chobani vanilla protein": {
+      "name": "Chobani vanilla protein",
+      "size": 190,
+      "unit": "g",
+      "kcal": 140,
+      "n": {}
     }
   },
   "days": {
@@ -1186,8 +1193,21 @@
         }
       ],
       "ex": []
+    },
+    "2027-01-01": {
+      "food": [
+        {
+          "id": "myd4pmmyaapz",
+          "name": "Chobani vanilla protein",
+          "amt": 190,
+          "unit": "g",
+          "kcal": 140,
+          "n": {}
+        }
+      ],
+      "ex": []
     }
   },
   "recipes": {},
-  "updated": 1797180654224
+  "updated": 1798816184026
 }
