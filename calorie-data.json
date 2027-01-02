@@ -1282,6 +1282,15 @@
           "kcal": 340,
           "n": {},
           "quick": 1
+        },
+        {
+          "id": "mydrilbfommp",
+          "name": "Milk",
+          "amt": 1,
+          "unit": "each",
+          "kcal": 130,
+          "n": {},
+          "quick": 1
         }
       ],
       "ex": [
@@ -1294,11 +1303,6 @@
           "id": "mydi0kwkshsd",
           "name": "Morning walk active calories",
           "kcal": 135
-        },
-        {
-          "id": "mydo29y734g4",
-          "name": "afternoon walk",
-          "kcal": 156
         }
       ],
       "water": 24,
@@ -1307,5 +1311,5 @@
     }
   },
   "recipes": {},
-  "updated": 1798854421640
+  "updated": 1798857701416
 }
