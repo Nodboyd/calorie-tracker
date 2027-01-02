@@ -1343,6 +1343,15 @@
           "kcal": 320,
           "n": {},
           "quick": 1
+        },
+        {
+          "id": "myeqf74gfxa7",
+          "name": "Potatp",
+          "amt": 1,
+          "unit": "each",
+          "kcal": 204,
+          "n": {},
+          "quick": 1
         }
       ],
       "ex": [],
@@ -1350,5 +1359,5 @@
     }
   },
   "recipes": {},
-  "updated": 1798912997187
+  "updated": 1798913115088
 }
