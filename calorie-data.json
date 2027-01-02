@@ -1334,6 +1334,15 @@
             "su": 7,
             "na": 100
           }
+        },
+        {
+          "id": "myeqco5dibvg",
+          "name": "chicken",
+          "amt": 1,
+          "unit": "each",
+          "kcal": 320,
+          "n": {},
+          "quick": 1
         }
       ],
       "ex": [],
@@ -1341,5 +1350,5 @@
     }
   },
   "recipes": {},
-  "updated": 1798897239507
+  "updated": 1798912997187
 }
