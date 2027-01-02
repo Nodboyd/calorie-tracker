@@ -1276,6 +1276,11 @@
           "id": "mydi0kwkshsd",
           "name": "Morning walk active calories",
           "kcal": 135
+        },
+        {
+          "id": "mydo29y734g4",
+          "name": "afternoon walk",
+          "kcal": 156
         }
       ],
       "water": 24,
@@ -1284,5 +1289,5 @@
     }
   },
   "recipes": {},
-  "updated": 1798841277316
+  "updated": 1798848686816
 }
