@@ -1354,10 +1354,16 @@
           "quick": 1
         }
       ],
-      "ex": [],
+      "ex": [
+        {
+          "id": "myet8zato99m",
+          "name": "walk with chester",
+          "kcal": 112
+        }
+      ],
       "wt": 301.4
     }
   },
   "recipes": {},
-  "updated": 1798913115088
+  "updated": 1798917863862
 }
