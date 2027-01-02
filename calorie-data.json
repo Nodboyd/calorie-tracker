@@ -1273,6 +1273,15 @@
           "kcal": 400,
           "n": {},
           "quick": 1
+        },
+        {
+          "id": "mydrh6yvezx3",
+          "name": "cookies",
+          "amt": 1,
+          "unit": "each",
+          "kcal": 340,
+          "n": {},
+          "quick": 1
         }
       ],
       "ex": [
@@ -1298,5 +1307,5 @@
     }
   },
   "recipes": {},
-  "updated": 1798851111074
+  "updated": 1798854421640
 }
